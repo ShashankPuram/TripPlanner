@@ -13,6 +13,8 @@ import PartnerRequest from './pages/PartnerRequest'
 import PublicTrips from './pages/PublicTrips'
 import GuideRequest from './pages/GuideRequest'
 import TripPlanner from "./pages/TripPlanner";
+import Expenses from "./pages/Expenses";
+import Profile from "./pages/Profile";
 
 const App = () => {
   const isAdminRoute = useLocation().pathname.startsWith('/admin')
@@ -36,6 +38,7 @@ const App = () => {
         />
 
         <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/profile' element={<Profile />} />
         <Route path='/CreateTrip' element={<CreateTrip />} />
         <Route path='/public-trips' element={<PublicTrips />} />
 
@@ -47,6 +50,7 @@ const App = () => {
 
         <Route path="/trip/:tripId" element={<TripDetails />} />
         <Route path="/trip-plan/:groupId" element={<TripPlanner />} />
+        <Route path="/expenses/:tripId" element={<Expenses />} />
 
       </Routes>
 

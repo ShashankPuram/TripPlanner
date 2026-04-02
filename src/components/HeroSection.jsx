@@ -49,36 +49,15 @@
 
 
 
-import React, { useEffect, useRef } from 'react'
-import { ArrowRight, CalendarIcon, ClockIcon } from 'lucide-react'
+import React from 'react'
+import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const HeroSection = () => {
   const navigate = useNavigate()
-  const splineRef = useRef(null)
-
-  useEffect(() => {
-    const viewer = splineRef.current
-    if (!viewer) return
-
-    const handleClick = () => {
-      navigate('/SearchProperty')   // Action when user clicks the 3D model
-    }
-
-    viewer.addEventListener('click', handleClick)
-    return () => viewer.removeEventListener('click', handleClick)
-  }, [navigate])
 
   return (
     <div className='relative flex flex-col items-start justify-center gap-4 px-6 md:px-16 lg:px-36 bg-[url("/backgroundImage.png")] bg-cover bg-center h-screen'>
-
-      {/* Clickable Spline Model */}
-      <div className="absolute right-6 bottom-6 md:right-16 md:bottom-12 w-[220px] h-[220px] md:w-[320px] md:h-[320px] pointer-events-auto cursor-pointer">
-        <spline-viewer
-          ref={splineRef}
-          url="https://prod.spline.design/TQtAe0QoYAfOQGde/scene.splinecode">
-        </spline-viewer>
-      </div>
 
       <h1 className='text-5xl md:text-[70px] md:leading-18 font-semibold max-w-110'>
         Instagram For Travelers
@@ -93,7 +72,7 @@ const HeroSection = () => {
       </p>
 
       <button 
-        onClick={() => navigate('/SearchProperty')} 
+        onClick={() => navigate('/CreateTrip')} 
         className='flex items-center gap-1 px-6 py-3 text-sm bg-primary hover:bg-primary-dull transition rounded-full font-medium cursor-pointer'>
         Login
         <ArrowRight className="w-5 h-5"/>
