@@ -4,9 +4,7 @@ import App from './App.jsx'
 import {BrowserRouter} from 'react-router-dom'
 import { ClerkProvider } from '@clerk/clerk-react'
 
-const PUBLISHABLE_KEY =
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ||
-  'pk_test_dXNlZnVsLXR1cnRsZS03NC5jbGVyay5hY2NvdW50cy5kZXYk'
+const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 const root = createRoot(document.getElementById('root'))
 
